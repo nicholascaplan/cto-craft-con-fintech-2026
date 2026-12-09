@@ -133,6 +133,8 @@
   .queue-visual::after { content: ''; position: absolute; inset: 0 auto 0 100%; border-left: .48cqw solid var(--purple); }
   .queue-visual i { flex: 0 0 .95cqw; height: .95cqw; background: var(--amber); border: 1px solid var(--purple); }
   .queue figcaption { grid-column: 1 / -1; font-size: 1.42cqw; font-weight: 750; }
+  .review-stat { margin-top: .75cqw; font-size: 2.1cqw; }
+  .review-stat strong { font-size: 2.65cqw; }
   #bottleneck .boxed .muted { font-size: 1.42cqw; }
   .contrast { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25cqw; margin-top: 1.7cqw; }
   .contrast > div { border-top: 1px solid var(--purple); padding: 1.1cqw 1.4cqw 1.1cqw 0; }
@@ -522,7 +524,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <div class="canvas">
       <div class="content">
         <p class="eyebrow">02 · Delivery flow</p><h2 id="title-5">Where does the work pile up?</h2>
-        <p class="muted">Faros AI reported <strong>98% more PRs merged</strong> and <strong>91% more time in review</strong>.</p>
+        <p class="review-stat">NewDay’s heaviest AI users: <strong>~3×</strong> as many PRs opened · <strong>~8×</strong> as long in review</p>
         <div class="delivery-diagram">
           <ol class="flow" aria-label="Delivery stages: code, review, deploy and launch"><li>Code</li><li class="arrow" aria-hidden="true">→</li><li class="review-stage">Review</li><li class="arrow" aria-hidden="true">→</li><li>Deploy</li><li class="arrow" aria-hidden="true">→</li><li>Launch</li></ol>
           <figure class="queue">
@@ -536,7 +538,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </div>
         <div class="boxed"><h3>At Boxed · PAL and all teams show different patterns</h3><p><strong>PAL:</strong> 3d 1h review vs 1d 20h deploy.<br><strong>All teams:</strong> 13h 52m review vs 1d deploy.</p><p class="muted"><i>Production · 6th September–6th December 2026</i></p></div>
       </div>
-      <span class="logo logo-purple" role="img" aria-label="NatWest Boxed"></span><p class="credit">Fábio Oliveira &amp; Gareth Tupper (YLD / NewDay) (citing Faros AI) · <a href="https://youtu.be/tq9QPDAyyqE?t=943">Steve Fenton (Octopus Deploy)</a></p><span class="page">06</span>
+      <span class="logo logo-purple" role="img" aria-label="NatWest Boxed"></span><p class="credit"><a href="https://youtu.be/aXTLXpc-JC8?t=178">Fábio Oliveira &amp; Gareth Tupper (YLD / NewDay)</a> · <a href="https://youtu.be/tq9QPDAyyqE?t=943">Steve Fenton (Octopus Deploy)</a></p><span class="page">06</span>
     </div>
   </section>
   <section class="slide" id="verification" aria-labelledby="title-6">
