@@ -224,6 +224,8 @@
   .interactive .slide { width: min(100%, var(--stage-width)); margin: 0; grid-column: 1; grid-row: 1; }
   .interactive .controls { display: grid; justify-items: center; padding: 0 12px 8px; position: sticky; bottom: 0; background: #261b29; color: white; }
   .toolbar { display: flex; justify-content: center; align-items: center; gap: 6px; width: max-content; max-width: 100%; white-space: nowrap; }
+  .jump-control { display: contents; }
+  .jump-count { display: none; }
   .interactive .timeline { display: block; grid-column: 1; grid-row: 2; z-index: 1; position: relative; width: min(100%, 1440px, var(--stage-width)); }
   .timeline-track { position: absolute; inset: 7px 0 15px; background: #563e5b; border-radius: 3px; overflow: hidden; }
   .timeline-fill { display: block; width: var(--progress, 0%); height: 100%; background: var(--amber); }
@@ -345,6 +347,51 @@
     }
     .interactive .slide { grid-row: 2; }
     .interactive .timeline { grid-row: 3; }
+  }
+  @media screen and (orientation: landscape) and (max-height: 600px) and (pointer: coarse) {
+    .interactive, :fullscreen .interactive {
+      --stage-width: calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 16 / 9);
+    }
+    .interactive .deck, :fullscreen .interactive .deck { grid-template-rows: auto; }
+    .interactive .timeline, .interactive #fullscreen { display: none; }
+    .interactive .controls, :fullscreen .interactive .controls {
+      display: block;
+      position: fixed;
+      inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+      z-index: 2;
+      padding: 0;
+      background: transparent;
+      pointer-events: none;
+    }
+    .toolbar {
+      --arrow-inset: max(0px, calc((100% - var(--stage-width)) / 4 - var(--touch-target) / 2));
+    }
+    .toolbar > button:not(#fullscreen) {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: auto;
+    }
+    #previous { inset-inline-start: var(--arrow-inset); }
+    #next { inset-inline-end: var(--arrow-inset); }
+    .jump-control {
+      display: grid;
+      place-items: center;
+      position: absolute;
+      top: 0;
+      inset-inline-end: max(0px, calc((100% - var(--stage-width)) / 4 - 26px));
+      width: 52px;
+      height: var(--touch-target);
+      border: 1px solid #c9aacd;
+      border-radius: 4px;
+      background: #371742;
+      pointer-events: auto;
+    }
+    .jump-control:focus-within { outline: 2px solid white; outline-offset: -3px; }
+    .jump-count { display: block; font-size: .75rem; font-variant-numeric: tabular-nums; }
+    .jump-count::after { content: ' ▾'; }
+    .controls #jump { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; appearance: auto; }
+    .counter { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   }
   @media print {
     @page { size: 13.333in 7.5in; margin: 0; }
@@ -771,7 +818,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <nav class="controls" aria-label="Presentation controls">
   <div class="toolbar">
     <button type="button" id="previous" aria-label="Previous slide">←</button>
-    <select id="jump" aria-label="Go to slide"><button type="button"><selectedcontent></selectedcontent></button></select>
+    <span class="jump-control">
+      <span class="jump-count" aria-hidden="true"></span>
+      <select id="jump" aria-label="Go to slide"><button type="button"><selectedcontent></selectedcontent></button></select>
+    </span>
     <button type="button" id="next" aria-label="Next slide">→</button>
     <output class="counter" id="counter" aria-live="polite"></output>
     <button type="button" id="fullscreen" aria-pressed="false" title="Toggle fullscreen (F)">Fullscreen</button>
@@ -780,6 +830,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <script>
   const slides = Array.from(document.querySelectorAll('.slide'));
   const jump = document.querySelector('#jump');
+  const jumpCount = document.querySelector('.jump-count');
   const previous = document.querySelector('#previous');
   const next = document.querySelector('#next');
   const fullButton = document.querySelector('#fullscreen');
@@ -819,6 +870,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const appendix = slides[current].dataset.appendix;
     const talkPosition = Math.min(current + 1, talkLength);
     counter.value = appendix ? `Appendix ${appendix}` : `${talkPosition} / ${talkLength}`;
+    jumpCount.textContent = appendix || `${talkPosition}/${talkLength}`;
     timeline.value = talkPosition;
     timeline.setAttribute('aria-valuetext', appendix ? 'Talk complete' : `Slide ${talkPosition} of ${talkLength}`);
     timeline.parentElement.style.setProperty('--progress', `${100 * talkPosition / talkLength}%`);
