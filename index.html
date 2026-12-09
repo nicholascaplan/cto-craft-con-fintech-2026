@@ -88,8 +88,8 @@
   .stat { border-top: 1px solid var(--purple); padding: 1.2cqw .15cqw; }
   .stat strong { display: block; font-size: 4.8cqw; line-height: 1.05; letter-spacing: -.06em; font-weight: 800; }
   .stat small { display: block; margin-top: .55cqw; font-size: 1.5cqw; line-height: 1.22; }
-  #team-design .stat { display: flex; align-items: center; gap: 1.2cqw; }
-  #team-design .stat small { margin-top: 0; }
+  #team-design .stat-summary { display: flex; align-items: center; gap: 1.2cqw; font-size: 2.1cqw; font-weight: 800; line-height: 1.13; }
+  #team-design .stat small { max-width: 26cqw; }
   .system-layout { display: grid; grid-template-columns: minmax(0, 1fr) 13cqw; gap: 5.5cqw; align-items: center; margin-top: 1.75cqw; }
   .system-layout .data-layout { margin-top: 0; }
   .deming-estimate { margin-top: 1.3cqw; padding: 1cqw 1.3cqw; border-left: .45cqw solid var(--amber); background: var(--lavender); font-size: 2cqw; }
@@ -576,7 +576,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <p class="eyebrow">05 · Organisational design · Jennie Woods (Funding Circle)</p><h2 id="title-15">Redesign the work around AI</h2>
         <div class="data-layout">
           <div><h3>Change who does the work</h3><p class="signal">Bring Product in earlier. Let designers raise design-system PRs. Embed credit analysts with engineers.</p></div>
-          <div class="stat"><strong>30%</strong><small>shorter time to market in one pilot, Q2 2026 vs a 2025 baseline, as reported by Woods</small></div>
+          <div class="stat">
+            <p class="stat-summary"><strong>30%</strong><span>shorter time<br>to market</span></p>
+            <small>One pilot · Q2 2026 vs a 2025 baseline<br>Reported by Jennie Woods</small>
+          </div>
         </div>
         <div class="boxed"><h3>At Boxed · Pilot a workflow, then share what worked</h3><p>As Rui showed earlier in Sprint Automation, sprint reporting is one workflow where we can start small.</p></div>
       </div>
