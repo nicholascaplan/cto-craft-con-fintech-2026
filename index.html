@@ -174,6 +174,20 @@
   .build-steps li { display: grid; grid-template-columns: 18cqw 1fr; gap: 1.5cqw; align-items: baseline; border-top: 1px solid #e8dfeb; padding: .8cqw 0; font-size: 1.85cqw; }
   .build-steps strong { font-weight: 800; }
   .build-steps a { color: inherit; text-underline-offset: .15em; }
+  .gemini-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2cqw; list-style: none; margin-top: 2cqw; padding: 0; }
+  .gemini-steps li { padding: 1.4cqw; border-radius: .6cqw; background: var(--lavender); }
+  .gemini-steps li:nth-child(2) { background: #ffe4d8; }
+  .gemini-steps li:nth-child(3) { background: #e2f1ed; }
+  .gemini-steps h3 { margin: .65cqw 0 .45cqw; }
+  .gemini-steps p { font-size: 1.75cqw; }
+  .gemini-step-number { font-size: 2.6cqw; font-weight: 800; line-height: 1; }
+  .gemini-takeaway { margin-top: 1.5cqw; padding: .85cqw 1.3cqw; border-left: .45cqw solid var(--amber); background: #fff5d3; font-size: 1.85cqw; }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .interactive #gemini-enterprise:not([hidden]) .gemini-steps li { animation: reveal-gemini-step 330ms ease-out both; }
+    .interactive #gemini-enterprise:not([hidden]) .gemini-steps li:nth-child(2) { animation-delay: 250ms; }
+    .interactive #gemini-enterprise:not([hidden]) .gemini-steps li:nth-child(3) { animation-delay: 500ms; }
+  }
+  @keyframes reveal-gemini-step { from { opacity: 0; transform: translateY(.8cqw); } }
   .source-list { display: grid; grid-template-columns: 1fr 1fr; gap: .52cqw 2.1cqw; margin-top: 1.35cqw; padding: 0; list-style: none; }
   .source-list li { display: grid; grid-template-columns: 9.5cqw minmax(0, 1fr); gap: 1cqw; align-items: center; font-size: 1.87cqw; line-height: 1.2; border-top: 1px solid #e8dfeb; padding: .55cqw 0; }
   .source-portraits { display: flex; align-items: center; gap: .3cqw; }
@@ -678,12 +692,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <div class="canvas">
       <div class="content">
         <p class="eyebrow">Appendix · Behind the slides</p>
-        <h2 id="title-gemini">Gemini Enterprise got the text in. The deck still needed work.</h2>
-        <div class="contrast">
-          <div><h3>What I gave it</h3><p>A slide-by-slide plan, speaker notes, conference images and a Google Slides template.</p></div>
-          <div><h3>Where it fell short</h3><p>Some text was clipped, the supplied images didn’t make it in, and one attempt returned HTML when I’d asked for Google Slides.</p></div>
-        </div>
-        <p class="signal"><strong>What I’d do next time:</strong> Use Gemini to shape the story and tighten the copy, then lay out and check the slides directly in Google Slides.</p>
+        <h2 id="title-gemini">Gemini Enterprise got the words in. The slides still needed work.</h2>
+        <ol class="gemini-steps" role="list">
+          <li><span class="gemini-step-number" aria-hidden="true">01</span><h3>What I supplied</h3><p>Outline, notes, images and a Google Slides template</p></li>
+          <li><span class="gemini-step-number" aria-hidden="true">02</span><h3>What broke</h3><p>Clipped text and missing images</p></li>
+          <li><span class="gemini-step-number" aria-hidden="true">03</span><h3>Wrong format</h3><p>One attempt returned HTML instead of Google Slides</p></li>
+        </ol>
+        <p class="gemini-takeaway"><strong>Next time:</strong> Shape the story with Gemini. Build and check the deck in Google Slides.</p>
       </div>
       <span class="logo logo-purple" role="img" aria-label="NatWest Boxed"></span><span class="page">A4</span>
     </div>
