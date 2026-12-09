@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Writing got cheap. Shipping didn’t. | CTO Craft Con at Boxed</title>
 <meta name="description" content="Six ideas from CTO Craft Con: Fintech 2026 and what we could try at Boxed.">
 <meta property="og:type" content="website">
@@ -218,7 +218,7 @@
   .dx-detail li, .dx-detail .summary { font-size: 1.75cqw; margin-bottom: .4cqw; }
   .dx-detail .participation { display: flex; gap: .9cqw; align-items: center; margin-top: .8cqw; padding: .65cqw .9cqw; border-left: .45cqw solid var(--amber); background: var(--lavender); }
   .dx-detail .participation strong { font-size: 3.05cqw; line-height: 1; }
-  .controls, .timeline { display: none; }
+  .controls, .timeline, .rotate-hint { display: none; }
   .interactive { --stage-width: max(280px, calc((100dvh - 98px) * 16 / 9)); }
   .interactive .deck { min-height: calc(100dvh - 46px); display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 28px; align-content: center; justify-items: center; }
   .interactive .slide { width: min(100%, var(--stage-width)); margin: 0; grid-column: 1; grid-row: 1; }
@@ -304,7 +304,48 @@
   @keyframes editor-caret { from { transform: translateX(0); } to { transform: translateX(24ch); } }
   @keyframes hide-caret { to { opacity: 0; } }
   @keyframes grow-bar { from { transform: scaleX(0); } }
-  @media (max-width: 540px) { .interactive .deck { min-height: 0; } .interactive .controls { position: static; } }
+  @media screen and (max-width: 600px), screen and (max-height: 600px) and (orientation: landscape) and (any-pointer: coarse), screen and (max-width: 950px) and (max-height: 600px) {
+    .interactive, :fullscreen .interactive {
+      --touch-target: 44px;
+      --controls-padding: 4px;
+      --timeline-height: 24px;
+      --stage-width: calc((100dvh - var(--touch-target) - 2 * var(--controls-padding) - var(--timeline-height) - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 16 / 9);
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    }
+    .interactive .deck, :fullscreen .interactive .deck {
+      flex: 1;
+      min-height: 0;
+      padding: 0;
+      grid-template-rows: auto var(--timeline-height);
+    }
+    .canvas { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    .interactive .controls, :fullscreen .interactive .controls { padding: var(--controls-padding) 8px; }
+    .toolbar { width: min(100%, 48rem); gap: 4px; }
+    .controls button, .controls select { min-height: var(--touch-target); }
+    .controls button { min-width: var(--touch-target); }
+    .controls #jump { flex: 1 1 0; width: 0; max-width: none; font-size: 16px; }
+    .controls #jump > button { min-width: 0; min-height: 0; }
+    .counter { flex: 0 0 auto; min-width: 5ch; font-size: .82rem; }
+    .timeline-track, :fullscreen .interactive .timeline-track { inset: 8px 0 10px; }
+  }
+  @media screen and (max-width: 600px) and (orientation: portrait) {
+    .interactive .deck, :fullscreen .interactive .deck { grid-template-rows: auto auto var(--timeline-height); }
+    .interactive .rotate-hint {
+      display: block;
+      grid-column: 1;
+      grid-row: 1;
+      margin: 0;
+      padding: 10px 16px;
+      color: white;
+      font-size: .9rem;
+      text-align: center;
+    }
+    .interactive .slide { grid-row: 2; }
+    .interactive .timeline { grid-row: 3; }
+  }
   @media print {
     @page { size: 13.333in 7.5in; margin: 0; }
     :root { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
@@ -412,6 +453,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </head>
 <body>
 <main class="deck" aria-label="CTO Craft Con presentation">
+  <p class="rotate-hint">Turn your phone to landscape for a larger view.</p>
   <section class="slide" id="opening" aria-labelledby="title-1">
     <div class="canvas cover">
       <figure class="event-mark">
