@@ -226,6 +226,7 @@
   .toolbar { display: flex; justify-content: center; align-items: center; gap: 6px; width: max-content; max-width: 100%; white-space: nowrap; }
   .jump-control { display: contents; }
   .jump-count { display: none; }
+  .fullscreen-icon { display: none; }
   .interactive .timeline { display: block; grid-column: 1; grid-row: 2; z-index: 1; position: relative; width: min(100%, 1440px, var(--stage-width)); }
   .timeline-track { position: absolute; inset: 7px 0 15px; background: #563e5b; border-radius: 3px; overflow: hidden; }
   .timeline-fill { display: block; width: var(--progress, 0%); height: 100%; background: var(--amber); }
@@ -324,6 +325,7 @@
       grid-template-rows: auto var(--timeline-height);
     }
     .canvas { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    .interactive .slide { touch-action: pan-y pinch-zoom; }
     .interactive .controls, :fullscreen .interactive .controls { padding: var(--controls-padding) 8px; }
     .toolbar { width: min(100%, 48rem); gap: 4px; }
     .controls button, .controls select { min-height: var(--touch-target); }
@@ -336,7 +338,9 @@
   @media screen and (max-width: 600px) and (orientation: portrait) {
     .interactive .deck, :fullscreen .interactive .deck { grid-template-rows: auto auto var(--timeline-height); }
     .interactive .rotate-hint {
-      display: block;
+      display: grid;
+      justify-items: center;
+      gap: 8px;
       grid-column: 1;
       grid-row: 1;
       margin: 0;
@@ -348,12 +352,28 @@
     .interactive .slide { grid-row: 2; }
     .interactive .timeline { grid-row: 3; }
   }
+  .rotate-hint svg { display: block; width: min(100%, 241px); height: auto; }
+  .rotate-hint p { text-wrap: balance; }
+  .rotating-phone { transform: rotate(90deg); transform-origin: 86px 47px; }
+  .rotate-motion { display: none; }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .rotating-phone { animation: turn-sideways 2.4s ease-in-out infinite; }
+    .rotating-phone.paused { animation-play-state: paused; }
+    .rotate-motion { display: inline-block; min-height: 44px; padding-inline: 8px; color: inherit; border: 0; background: transparent; text-decoration: underline; cursor: pointer; }
+  }
+  @keyframes turn-sideways {
+    0%, 14% { transform: rotate(0); opacity: 1; }
+    50%, 84% { transform: rotate(90deg); opacity: 1; }
+    94% { transform: rotate(90deg); opacity: 0; }
+    95% { transform: rotate(0); opacity: 0; }
+    100% { transform: rotate(0); opacity: 1; }
+  }
   @media screen and (orientation: landscape) and (max-height: 600px) and (pointer: coarse) {
     .interactive, :fullscreen .interactive {
       --stage-width: calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 16 / 9);
     }
     .interactive .deck, :fullscreen .interactive .deck { grid-template-rows: auto; }
-    .interactive .timeline, .interactive #fullscreen { display: none; }
+    .interactive .timeline { display: none; }
     .interactive .controls, :fullscreen .interactive .controls {
       display: block;
       position: fixed;
@@ -374,6 +394,18 @@
     }
     #previous { inset-inline-start: var(--arrow-inset); }
     #next { inset-inline-end: var(--arrow-inset); }
+    #fullscreen {
+      display: grid;
+      place-items: center;
+      position: absolute;
+      bottom: 0;
+      inset-inline-end: var(--arrow-inset);
+      width: var(--touch-target);
+      padding: 0;
+      pointer-events: auto;
+    }
+    .fullscreen-label { display: none; }
+    .fullscreen-icon { display: block; width: 22px; height: 22px; }
     .jump-control {
       display: grid;
       place-items: center;
@@ -500,7 +532,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </head>
 <body>
 <main class="deck" aria-label="CTO Craft Con presentation">
-  <p class="rotate-hint">Turn your phone to landscape for a larger view.</p>
+  <div class="rotate-hint">
+    <svg viewBox="0 0 172 94" fill="none" aria-hidden="true" focusable="false">
+      <path d="M138 14c14 5 22 17 22 33m-7-7 7 7 7-7" stroke="#e8dfeb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <g class="rotating-phone" stroke="#f9b123" stroke-width="2.8" stroke-linecap="round">
+        <rect x="65" y="12" width="42" height="70" rx="7" fill="#371742"/>
+        <path d="M81 73h10"/>
+      </g>
+    </svg>
+    <p>Turn your phone sideways for a larger view.</p>
+    <button class="rotate-motion" type="button">Pause rotation</button>
+  </div>
   <section class="slide" id="opening" aria-labelledby="title-1">
     <div class="canvas cover">
       <figure class="event-mark">
@@ -824,7 +866,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     </span>
     <button type="button" id="next" aria-label="Next slide">→</button>
     <output class="counter" id="counter" aria-live="polite"></output>
-    <button type="button" id="fullscreen" aria-pressed="false" title="Toggle fullscreen (F)">Fullscreen</button>
+    <button type="button" id="fullscreen" aria-label="Fullscreen" aria-pressed="false" title="Toggle fullscreen (F)">
+      <span class="fullscreen-label">Fullscreen</span>
+      <svg class="fullscreen-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 4H4v5m11-5h5v5m0 6v5h-5m-6 0H4v-5"/>
+      </svg>
+    </button>
   </div>
 </nav>
 <script>
@@ -836,9 +883,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   const fullButton = document.querySelector('#fullscreen');
   const counter = document.querySelector('#counter');
   const timeline = document.querySelector('#timeline');
+  const deck = document.querySelector('.deck');
+  const rotatePhone = document.querySelector('.rotating-phone');
+  const motionButton = document.querySelector('.rotate-motion');
   const talkLength = slides.filter(slide => !slide.hasAttribute('data-appendix')).length;
   timeline.max = talkLength;
   let current = 0;
+  let swipe;
 
   slides.forEach((slide, index) => {
     const heading = document.getElementById(slide.getAttribute('aria-labelledby'));
@@ -898,6 +949,25 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
   previous.addEventListener('click', () => showSlide(current - 1));
   next.addEventListener('click', () => showSlide(current + 1));
+  motionButton.addEventListener('click', () => {
+    const paused = rotatePhone.classList.toggle('paused');
+    motionButton.textContent = paused ? 'Resume rotation' : 'Pause rotation';
+  });
+  deck.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'touch') return;
+    swipe = undefined;
+    if (!event.isPrimary || !event.target.closest('.slide') || event.target.closest('a, button, input, label, select, textarea')) return;
+    swipe = { id: event.pointerId, x: event.clientX, y: event.clientY };
+  });
+  deck.addEventListener('pointercancel', () => { swipe = undefined; });
+  deck.addEventListener('pointerup', event => {
+    if (swipe?.id !== event.pointerId) return;
+    const distanceX = event.clientX - swipe.x;
+    const distanceY = event.clientY - swipe.y;
+    swipe = undefined;
+    if (Math.abs(distanceX) < 40 || Math.abs(distanceX) <= Math.abs(distanceY)) return;
+    showSlide(current + (distanceX < 0 ? 1 : -1));
+  });
   jump.addEventListener('change', () => showSlide(Number(jump.value)));
   const pollOptions = document.querySelectorAll('#poll input[name="ai-attitude"]');
   pollOptions.forEach(option => {
@@ -914,7 +984,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   });
   fullButton.hidden = !document.fullscreenEnabled;
   fullButton.addEventListener('click', toggleFullscreen);
-  document.addEventListener('fullscreenchange', () => fullButton.setAttribute('aria-pressed', Boolean(document.fullscreenElement)));
+  document.addEventListener('fullscreenchange', () => {
+    const active = Boolean(document.fullscreenElement);
+    fullButton.setAttribute('aria-pressed', String(active));
+    fullButton.setAttribute('aria-label', active ? 'Exit fullscreen' : 'Fullscreen');
+  });
   window.addEventListener('hashchange', showFromUrl);
   document.addEventListener('keydown', event => {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
