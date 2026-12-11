@@ -93,7 +93,7 @@
   .prediction-trigger .prediction-action {
     display: inline-flex;
     align-items: center;
-    gap: .65cqw;
+    gap: .8cqw;
     margin-top: .65cqw;
     padding: .35cqw .75cqw;
     border-radius: .35cqw;
@@ -104,12 +104,13 @@
     line-height: 1.2;
   }
   .prediction-trigger:hover .prediction-action { background: #622178; }
-  .prediction-action::after {
+  .prediction-action::before {
     content: '';
-    width: .55cqw;
-    height: .55cqw;
+    width: .85cqw;
+    height: .85cqw;
+    color: var(--amber);
     border: solid currentColor;
-    border-width: 0 .15cqw .15cqw 0;
+    border-width: 0 .23cqw .23cqw 0;
     transform: translateY(-15%) rotate(45deg);
   }
   .prediction-panel { display: grid; grid-template-rows: 0fr; opacity: 0; }
