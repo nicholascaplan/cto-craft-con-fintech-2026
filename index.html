@@ -121,7 +121,7 @@
   .prediction-ticket { transform: translate(var(--end-x), var(--end-y, 0px)); }
   .prediction-question { margin-top: .45cqw; padding: .65cqw .85cqw; border-inline-start: .35cqw solid var(--purple); background: white; font-size: 1.65cqw; font-weight: 800; line-height: 1.25; }
   .prediction-takeaway { position: absolute; right: 9.5%; bottom: 13.5%; max-width: 56%; text-align: right; font-size: 1.8cqw; font-weight: 750; }
-  .prediction-art { position: absolute; width: 0; height: 0; }
+  .work-ticket-art { position: absolute; width: 0; height: 0; }
   @media screen and (prefers-reduced-motion: no-preference) {
     .prediction-panel { transition: grid-template-rows 260ms ease-in-out, opacity 200ms ease-in-out; }
   }
@@ -165,14 +165,14 @@
   }
   .delivery-diagram { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; column-gap: .6cqw; }
   .flow, .queue { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; }
-  .flow { list-style: none; padding: 0; margin: 2.2cqw 0 1.1cqw; align-items: center; }
+  .flow { list-style: none; padding: 0; margin: 1.2cqw 0 1.1cqw; align-items: center; }
   .flow li { text-align: center; background: var(--lavender); padding: .9cqw .5cqw; font-size: 1.8cqw; font-weight: 800; }
   .flow .review-stage { background: var(--amber); border-left: .48cqw solid var(--purple); }
   .flow .arrow { background: transparent; padding: 0; }
   .queue { margin-top: .5cqw; }
-  .queue-visual { position: relative; grid-column: 3; justify-self: start; transform: translateX(-100%); display: flex; flex-flow: row-reverse wrap-reverse; gap: .3cqw; width: 6.52cqw; margin-bottom: .75cqw; padding: .12cqw .55cqw .12cqw 0; }
+  .queue-visual { position: relative; grid-column: 3; justify-self: start; transform: translateX(-100%); width: 8cqw; margin-bottom: .75cqw; padding-right: .4cqw; }
   .queue-visual::after { content: ''; position: absolute; inset: 0 auto 0 100%; border-left: .48cqw solid var(--purple); }
-  .queue-visual i { flex: 0 0 .95cqw; height: .95cqw; background: var(--amber); border: 1px solid var(--purple); }
+  .queue-visual svg { display: block; width: 100%; overflow: visible; --ticket-fill: var(--amber); }
   .queue figcaption { grid-column: 1 / -1; font-size: 1.42cqw; font-weight: 750; }
   .review-stat { margin-top: .75cqw; font-size: 2.1cqw; }
   .review-stat strong { font-size: 2.65cqw; }
@@ -333,7 +333,7 @@
     .interactive .slide:not([hidden]) .dots i:nth-child(-n+7),
     .interactive .slide:not([hidden]) .eight i:nth-child(8) { animation: dot-fill 140ms ease-out var(--delay) both; }
     .interactive .slide:not([hidden]) .conference-photo-arrow g { animation: arrow-slide-in 700ms ease-out both; }
-    .interactive .slide:not([hidden]) .queue-visual i { animation: join-queue 300ms ease-out calc(var(--order) * 105ms) both; }
+    .interactive .slide:not([hidden]) .queue-visual use { animation: join-queue 300ms ease-out calc(var(--order) * 105ms) both; }
     .interactive #verification:not([hidden]) .editor-expression { animation: type-expression 1.2s steps(24, end) both; }
     .interactive #verification:not([hidden]) code { position: relative; }
     .interactive #verification:not([hidden]) code::after { content: ''; position: absolute; top: .95cqw; bottom: .95cqw; left: 1.5cqw; width: .16cqw; background: white; animation: editor-caret 1.2s steps(24, end) both, hide-caret 250ms step-end 1.2s forwards; }
@@ -571,6 +571,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  -->
 </head>
 <body>
+<svg class="work-ticket-art" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="work-ticket">
+      <rect width="15" height="17" rx="2" fill="var(--ticket-fill, white)" stroke="#440754" stroke-width="1.2"/>
+      <path d="M3.5 4.5l1.2 1.2 2-2M8.5 5h3M3.5 9h8m-8 3.5h5" fill="none" stroke="#440754" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </defs>
+</svg>
 <main class="deck" aria-label="CTO Craft Con presentation">
   <div class="rotate-hint">
     <svg viewBox="0 0 172 94" fill="none" aria-hidden="true" focusable="false">
@@ -646,20 +654,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <div class="content">
         <p class="eyebrow">Two predictions</p>
         <h2 id="poll-question">When AI makes code easier to write, what happens next?</h2>
-        <svg class="prediction-art" aria-hidden="true" focusable="false">
-          <defs>
-            <g id="work-ticket">
-              <rect width="15" height="17" rx="2" fill="var(--ticket-fill, white)" stroke="#440754" stroke-width="1.2"/>
-              <path d="M3.5 4.5l1.2 1.2 2-2M8.5 5h3M3.5 9h8m-8 3.5h5" fill="none" stroke="#440754" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-            </g>
-          </defs>
-        </svg>
         <div class="predictions">
           <article class="prediction">
             <button class="prediction-trigger" type="button" aria-expanded="false" aria-controls="ship-panel">
               <span class="prediction-title">We ship faster</span>
               <span class="prediction-description">We get from idea to working code sooner, so more changes make it to customers.</span>
-              <span class="prediction-action">Show what I’d measure</span>
+              <span class="prediction-action">What I’d measure</span>
             </button>
             <div class="prediction-panel" id="ship-panel" inert><div><div class="prediction-reveal">
               <svg class="prediction-flow" viewBox="0 12 300 54" role="img" aria-label="Three changes travel from code through review to production.">
@@ -676,7 +676,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <button class="prediction-trigger" type="button" aria-expanded="false" aria-controls="review-panel">
               <span class="prediction-title">Review gets crowded</span>
               <span class="prediction-description">We open more pull requests, and the same people have more to review.</span>
-              <span class="prediction-action">Show what I’d measure</span>
+              <span class="prediction-action">What I’d measure</span>
             </button>
             <div class="prediction-panel" id="review-panel" inert><div><div class="prediction-reveal">
               <svg class="prediction-flow" viewBox="0 12 300 54" role="img" aria-label="Three changes stack up at review, before reaching production.">
@@ -746,11 +746,23 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <p class="review-stat">NewDay’s heaviest AI users: <strong>~3×</strong> as many PRs opened · <strong>~8×</strong> as long in review</p>
         <div class="delivery-diagram">
           <ol class="flow" aria-label="Delivery stages: code, review, deploy and launch"><li>Code</li><li class="arrow" aria-hidden="true">→</li><li class="review-stage">Review</li><li class="arrow" aria-hidden="true">→</li><li>Deploy</li><li class="arrow" aria-hidden="true">→</li><li>Launch</li></ol>
-          <figure class="queue">
-            <div class="queue-visual" aria-hidden="true">
-              <i style="--order:0"></i><i style="--order:1"></i><i style="--order:2"></i><i style="--order:3"></i><i style="--order:4"></i>
-              <i style="--order:5"></i><i style="--order:6"></i><i style="--order:7"></i><i style="--order:8"></i><i style="--order:9"></i>
-              <i style="--order:10"></i><i style="--order:11"></i><i style="--order:12"></i>
+           <figure class="queue">
+             <div class="queue-visual" aria-hidden="true">
+               <svg viewBox="0 0 96 63" focusable="false">
+                 <use href="#work-ticket" x="78" y="44" style="--order:0"/>
+                 <use href="#work-ticket" x="59" y="44" style="--order:1"/>
+                 <use href="#work-ticket" x="40" y="44" style="--order:2"/>
+                 <use href="#work-ticket" x="21" y="44" style="--order:3"/>
+                 <use href="#work-ticket" x="2" y="44" style="--order:4"/>
+                 <use href="#work-ticket" x="78" y="23" style="--order:5"/>
+                 <use href="#work-ticket" x="59" y="23" style="--order:6"/>
+                 <use href="#work-ticket" x="40" y="23" style="--order:7"/>
+                 <use href="#work-ticket" x="21" y="23" style="--order:8"/>
+                 <use href="#work-ticket" x="2" y="23" style="--order:9"/>
+                 <use href="#work-ticket" x="78" y="2" style="--order:10"/>
+                 <use href="#work-ticket" x="59" y="2" style="--order:11"/>
+                 <use href="#work-ticket" x="40" y="2" style="--order:12"/>
+               </svg>
             </div>
             <figcaption>Example: changes pile up while they wait for review</figcaption>
           </figure>
