@@ -79,14 +79,31 @@
   #two-more-takeaways img { display: block; height: 27cqw; width: auto; border-radius: .65cqw; }
   .conference-link { display: inline-block; margin-top: .65cqw; color: inherit; font-size: 1.65cqw; font-weight: 750; text-underline-offset: .15em; }
   .conference-link .external-arrow { display: inline-block; }
-  .poll { margin-top: 3cqw; }
-  .poll label { position: relative; display: block; cursor: pointer; }
-  .poll input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-  .poll label > span { display: block; background: white; border: 1px solid var(--purple); padding: 1.45cqw 3.6cqw 1.45cqw 1.2cqw; font-size: 3cqw; font-weight: 700; line-height: 1.15; }
-  .poll label:hover > span { box-shadow: inset 0 0 0 1px var(--purple); }
-  .poll input:checked + span { background: var(--amber); }
-  .poll input:checked + span::after { content: ''; position: absolute; top: 50%; right: 1.3cqw; width: .65cqw; height: 1.25cqw; border: solid currentColor; border-width: 0 .2cqw .2cqw 0; transform: translateY(-60%) rotate(45deg); }
-  .poll input:focus-visible + span { outline: 3px solid #006f99; outline-offset: 3px; }
+  #poll h2 { font-size: 4.2cqw; }
+  .predictions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6cqw; align-items: start; margin-top: 1.4cqw; }
+  .prediction { background: var(--lavender); border-top: .4cqw solid var(--purple); }
+  .prediction:last-child { background: #fff5d3; border-color: var(--amber); }
+  .prediction-trigger { display: block; width: 100%; padding: 1.2cqw; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .prediction-trigger:focus-visible { outline: 2px solid var(--purple); outline-offset: -3px; }
+  .prediction-trigger span { display: block; }
+  .prediction-title { font-size: 2.45cqw; font-weight: 800; }
+  .prediction-description { margin-top: .4cqw; font-size: 1.75cqw; line-height: 1.3; }
+  .prediction-action { margin-top: .65cqw; font-size: 1.62cqw; font-weight: 750; text-decoration: underline; text-underline-offset: .2em; }
+  .prediction-action::before { content: '▸ '; }
+  [aria-expanded='true'] .prediction-action::before { content: '▾ '; }
+  .prediction-panel { display: grid; grid-template-rows: 0fr; opacity: 0; }
+  .prediction-panel.is-open { grid-template-rows: 1fr; opacity: 1; }
+  .prediction-panel > div { min-height: 0; overflow: hidden; }
+  .prediction-reveal { padding: 0 1.2cqw 1.2cqw; }
+  .prediction-flow { display: block; width: 100%; max-width: 29cqw; margin-inline: auto; }
+  .prediction-flow text { font-size: 11px; font-weight: 700; fill: var(--purple); }
+  .prediction-ticket { transform: translate(var(--end-x), var(--end-y, 0px)); }
+  .prediction-question { margin-top: .45cqw; padding: .65cqw .85cqw; border-inline-start: .35cqw solid var(--purple); background: white; font-size: 1.85cqw; font-weight: 800; line-height: 1.25; }
+  .prediction-takeaway { margin-top: 1.1cqw; font-size: 1.8cqw; font-weight: 750; }
+  .prediction-art { position: absolute; width: 0; height: 0; }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .prediction-panel { transition: grid-template-rows 260ms ease-in-out, opacity 200ms ease-in-out; }
+  }
   .agenda { list-style: none; padding: 0; margin-top: 1.35cqw; }
   .agenda li { display: grid; grid-template-columns: 3cqw 1fr 29cqw 5cqw; align-items: center; gap: .9cqw; min-height: 3.8cqw; border-bottom: 1px solid #e8dfeb; font-size: 1.92cqw; }
   .agenda .number, .agenda .count { font-variant-numeric: tabular-nums; font-weight: 800; }
@@ -606,14 +623,58 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <section class="slide" id="poll" aria-labelledby="poll-question">
     <div class="canvas">
       <div class="content">
-        <p class="eyebrow">Quick show of hands</p>
-        <h2 id="poll-question">How do you feel about AI in engineering?</h2>
-        <div class="two poll" role="group" aria-labelledby="poll-question">
-          <label><input type="checkbox" name="ai-attitude" value="pessimist"><span>Reluctant pessimist?</span></label>
-          <label><input type="checkbox" name="ai-attitude" value="optimist"><span>Confident optimist?</span></label>
+        <p class="eyebrow">Two predictions</p>
+        <h2 id="poll-question">When AI makes code easier to write, what happens next?</h2>
+        <svg class="prediction-art" aria-hidden="true" focusable="false">
+          <defs>
+            <g id="work-ticket">
+              <rect width="15" height="17" rx="2" fill="var(--ticket-fill, white)" stroke="#440754" stroke-width="1.2"/>
+              <path d="M3.5 4.5l1.2 1.2 2-2M8.5 5h3M3.5 9h8m-8 3.5h5" fill="none" stroke="#440754" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </defs>
+        </svg>
+        <div class="predictions">
+          <article class="prediction">
+            <button class="prediction-trigger" type="button" aria-expanded="false" aria-controls="ship-panel">
+              <span class="prediction-title">We ship faster</span>
+              <span class="prediction-description">We get from idea to working code sooner, so more changes make it to customers.</span>
+              <span class="prediction-action">What I’d measure</span>
+            </button>
+            <div class="prediction-panel" id="ship-panel" inert><div><div class="prediction-reveal">
+              <svg class="prediction-flow" viewBox="0 0 300 76" role="img" aria-label="Three changes travel from code through review to production.">
+                <path d="M35 36H270m-7-5 7 5-7 5" fill="none" stroke="#9b7ba4" stroke-width="2"/>
+                <use class="prediction-ticket" href="#work-ticket" x="28" y="27.5" style="--end-x: 224px"/>
+                <use class="prediction-ticket" href="#work-ticket" x="28" y="27.5" style="--end-x: 205px"/>
+                <use class="prediction-ticket" href="#work-ticket" x="28" y="27.5" style="--end-x: 186px"/>
+                <g text-anchor="middle"><text x="35" y="66">Code</text><text x="137" y="66">Review</text><text x="248" y="66">Production</text></g>
+              </svg>
+              <p class="prediction-question">How long does a change take to reach production?</p>
+            </div></div></div>
+          </article>
+          <article class="prediction">
+            <button class="prediction-trigger" type="button" aria-expanded="false" aria-controls="review-panel">
+              <span class="prediction-title">Review gets crowded</span>
+              <span class="prediction-description">We open more pull requests, and the same people have more to review.</span>
+              <span class="prediction-action">What I’d measure</span>
+            </button>
+            <div class="prediction-panel" id="review-panel" inert><div><div class="prediction-reveal">
+              <svg class="prediction-flow" viewBox="0 0 300 76" role="img" aria-label="Three changes stack up at review, before reaching production.">
+                <path d="M35 36H270m-7-5 7 5-7 5" fill="none" stroke="#9b7ba4" stroke-width="2"/>
+                <path d="M146 15v36" stroke="#440754" stroke-width="2"/>
+                <g style="--ticket-fill: #f9b123">
+                  <use class="prediction-ticket" href="#work-ticket" x="28" y="27.5" style="--end-x: 99px; --end-y: 7px"/>
+                  <use class="prediction-ticket" href="#work-ticket" x="28" y="27.5" style="--end-x: 99px; --end-y: -13px"/>
+                  <use class="prediction-ticket" href="#work-ticket" x="28" y="27.5" style="--end-x: 80px; --end-y: 7px"/>
+                </g>
+                <g text-anchor="middle"><text x="35" y="66">Code</text><text x="137" y="66">Review</text><text x="248" y="66">Production</text></g>
+              </svg>
+              <p class="prediction-question">How many changes are waiting for review, and for how long?</p>
+            </div></div></div>
+          </article>
         </div>
+        <p class="prediction-takeaway">Both can be true. Where would you look first?</p>
       </div>
-      <span class="logo logo-purple" role="img" aria-label="NatWest Boxed"></span><p class="credit">Poll: Hywel Carver (Skiller Whale)</p><span class="page">03</span>
+      <span class="logo logo-purple" role="img" aria-label="NatWest Boxed"></span><span class="page">03</span>
     </div>
   </section>
   <section class="slide" id="six-ideas" aria-labelledby="title-3">
@@ -978,13 +1039,28 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     showSlide(current + (distanceX < 0 ? 1 : -1));
   });
   jump.addEventListener('change', () => showSlide(Number(jump.value)));
-  const pollOptions = document.querySelectorAll('#poll input[name="ai-attitude"]');
-  pollOptions.forEach(option => {
-    option.addEventListener('change', () => {
-      if (!option.checked) return;
-      pollOptions.forEach(other => {
-        if (other !== option) other.checked = false;
-      });
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll('.prediction-trigger').forEach(trigger => {
+    const panel = document.getElementById(trigger.getAttribute('aria-controls'));
+    const tickets = [...panel.querySelectorAll('.prediction-ticket')];
+    let playback = [];
+
+    trigger.addEventListener('click', () => {
+      const open = trigger.getAttribute('aria-expanded') === 'false';
+      trigger.setAttribute('aria-expanded', String(open));
+      panel.inert = !open;
+      panel.classList.toggle('is-open', open);
+
+      if (!open) return;
+      playback.forEach(animation => animation.cancel());
+      playback = [];
+      if (reducedMotion.matches) return;
+
+      playback = tickets.map((ticket, index) => ticket.animate([
+        { transform: 'translate(0, 0)', opacity: 0 },
+        { opacity: 1, offset: .18 },
+        { transform: getComputedStyle(ticket).transform, opacity: 1 },
+      ], { duration: 850, delay: 140 + index * 120, easing: 'ease-out', fill: 'both' }));
     });
   });
   timeline.addEventListener('input', () => showSlide(timeline.valueAsNumber - 1));
