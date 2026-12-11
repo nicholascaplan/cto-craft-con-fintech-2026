@@ -81,25 +81,25 @@
   .conference-link .external-arrow { display: inline-block; }
   #poll .content { top: 6%; }
   #poll h2 { font-size: 3.6cqw; }
-  .predictions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6cqw; align-items: start; margin-top: 1.1cqw; }
+  .predictions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6cqw; align-items: start; margin-top: 2cqw; }
   .prediction { background: var(--lavender); border-top: .4cqw solid var(--purple); }
   .prediction:last-child { background: #fff5d3; border-color: var(--amber); }
-  .prediction-trigger { display: block; width: 100%; padding: .85cqw 1.2cqw; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .prediction-trigger { display: block; width: 100%; padding: 1.65cqw 1.45cqw; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
   .prediction-trigger[aria-disabled='true'] { cursor: default; }
   .prediction-trigger:focus-visible { outline: 2px solid var(--purple); outline-offset: -3px; }
   .prediction-trigger span { display: block; }
-  .prediction-title { font-size: 2.45cqw; font-weight: 800; }
-  .prediction-description { margin-top: .4cqw; font-size: 1.75cqw; line-height: 1.3; }
+  .prediction-title { font-size: 2.7cqw; font-weight: 800; }
+  .prediction-description { margin-top: .55cqw; font-size: 1.8cqw; line-height: 1.3; }
   .prediction-trigger .prediction-action {
     display: inline-flex;
     align-items: center;
     gap: .8cqw;
-    margin-top: .65cqw;
-    padding: .35cqw .75cqw;
+    margin-top: 1cqw;
+    padding: .45cqw .9cqw;
     border-radius: .35cqw;
     background: var(--purple);
     color: white;
-    font-size: 1.62cqw;
+    font-size: 1.75cqw;
     font-weight: 800;
     line-height: 1.2;
   }
@@ -116,7 +116,7 @@
   .prediction-panel { display: grid; grid-template-rows: 0fr; opacity: 0; }
   .prediction-panel.is-open { grid-template-rows: 1fr; opacity: 1; }
   .prediction-panel > div { min-height: 0; overflow: hidden; }
-  .prediction-reveal { padding: 0 1.2cqw .8cqw; }
+  .prediction-reveal { padding: 0 1.45cqw 1cqw; }
   .prediction-flow { display: block; width: 100%; max-width: 35cqw; margin-inline: auto; }
   .prediction-flow text { font-size: 11px; font-weight: 700; fill: var(--purple); }
   .prediction-ticket { transform: translate(var(--end-x), var(--end-y, 0px)); }
