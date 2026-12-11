@@ -89,9 +89,29 @@
   .prediction-trigger span { display: block; }
   .prediction-title { font-size: 2.45cqw; font-weight: 800; }
   .prediction-description { margin-top: .4cqw; font-size: 1.75cqw; line-height: 1.3; }
-  .prediction-action { margin-top: .65cqw; font-size: 1.62cqw; font-weight: 750; text-decoration: underline; text-underline-offset: .2em; }
-  .prediction-action::before { content: '▸ '; }
-  [aria-expanded='true'] .prediction-action::before { content: '▾ '; }
+  .prediction-trigger .prediction-action {
+    display: inline-flex;
+    align-items: center;
+    gap: .65cqw;
+    margin-top: .65cqw;
+    padding: .35cqw .75cqw;
+    border-radius: .35cqw;
+    background: var(--purple);
+    color: white;
+    font-size: 1.62cqw;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+  .prediction-trigger:hover .prediction-action { background: #622178; }
+  .prediction-action::after {
+    content: '';
+    width: .55cqw;
+    height: .55cqw;
+    border: solid currentColor;
+    border-width: 0 .15cqw .15cqw 0;
+    transform: translateY(-15%) rotate(45deg);
+  }
+  .prediction-trigger[aria-expanded='true'] .prediction-action::after { transform: translateY(15%) rotate(225deg); }
   .prediction-panel { display: grid; grid-template-rows: 0fr; opacity: 0; }
   .prediction-panel.is-open { grid-template-rows: 1fr; opacity: 1; }
   .prediction-panel > div { min-height: 0; overflow: hidden; }
@@ -639,7 +659,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <button class="prediction-trigger" type="button" aria-expanded="false" aria-controls="ship-panel">
               <span class="prediction-title">We ship faster</span>
               <span class="prediction-description">We get from idea to working code sooner, so more changes make it to customers.</span>
-              <span class="prediction-action">What I’d measure</span>
+              <span class="prediction-action">Show what I’d measure</span>
             </button>
             <div class="prediction-panel" id="ship-panel" inert><div><div class="prediction-reveal">
               <svg class="prediction-flow" viewBox="0 12 300 54" role="img" aria-label="Three changes travel from code through review to production.">
@@ -656,7 +676,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <button class="prediction-trigger" type="button" aria-expanded="false" aria-controls="review-panel">
               <span class="prediction-title">Review gets crowded</span>
               <span class="prediction-description">We open more pull requests, and the same people have more to review.</span>
-              <span class="prediction-action">What I’d measure</span>
+              <span class="prediction-action">Show what I’d measure</span>
             </button>
             <div class="prediction-panel" id="review-panel" inert><div><div class="prediction-reveal">
               <svg class="prediction-flow" viewBox="0 12 300 54" role="img" aria-label="Three changes stack up at review, before reaching production.">
@@ -1045,12 +1065,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   jump.addEventListener('change', () => showSlide(Number(jump.value)));
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const resetPredictionDrawers = [...document.querySelectorAll('#poll .prediction-trigger')].map(trigger => {
+    const action = trigger.querySelector('.prediction-action');
     const panel = document.getElementById(trigger.getAttribute('aria-controls'));
     const tickets = [...panel.querySelectorAll('.prediction-ticket')];
     let playback = [];
 
     function setOpen(open) {
       trigger.setAttribute('aria-expanded', String(open));
+      action.textContent = open ? 'Hide what I’d measure' : 'Show what I’d measure';
       panel.inert = !open;
       panel.classList.toggle('is-open', open);
     }
