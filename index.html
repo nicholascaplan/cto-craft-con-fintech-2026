@@ -984,6 +984,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
   function showSlide(index, updateUrl = true) {
     if (index < 0 || index >= slides.length) return;
+    if (index !== current && slides[current].id === 'poll') {
+      resetPredictionDrawers.forEach(reset => reset());
+    }
     current = index;
     slides.forEach((slide, position) => {
       slide.hidden = position !== current;
@@ -1041,20 +1044,27 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   });
   jump.addEventListener('change', () => showSlide(Number(jump.value)));
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  document.querySelectorAll('.prediction-trigger').forEach(trigger => {
+  const resetPredictionDrawers = [...document.querySelectorAll('#poll .prediction-trigger')].map(trigger => {
     const panel = document.getElementById(trigger.getAttribute('aria-controls'));
     const tickets = [...panel.querySelectorAll('.prediction-ticket')];
     let playback = [];
 
-    trigger.addEventListener('click', () => {
-      const open = trigger.getAttribute('aria-expanded') === 'false';
+    function setOpen(open) {
       trigger.setAttribute('aria-expanded', String(open));
       panel.inert = !open;
       panel.classList.toggle('is-open', open);
+    }
 
-      if (!open) return;
+    function clearPlayback() {
       playback.forEach(animation => animation.cancel());
       playback = [];
+    }
+
+    trigger.addEventListener('click', () => {
+      const open = trigger.getAttribute('aria-expanded') === 'false';
+      setOpen(open);
+      if (!open) return;
+      clearPlayback();
       if (reducedMotion.matches) return;
 
       playback = tickets.map((ticket, index) => ticket.animate([
@@ -1063,6 +1073,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         { transform: getComputedStyle(ticket).transform, opacity: 1 },
       ], { duration: 850, delay: 140 + index * 120, easing: 'ease-out', fill: 'both' }));
     });
+
+    return () => {
+      setOpen(false);
+      clearPlayback();
+    };
   });
   timeline.addEventListener('input', () => showSlide(timeline.valueAsNumber - 1));
   timeline.addEventListener('click', () => {
