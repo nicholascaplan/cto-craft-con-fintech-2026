@@ -96,11 +96,11 @@
   .prediction-panel.is-open { grid-template-rows: 1fr; opacity: 1; }
   .prediction-panel > div { min-height: 0; overflow: hidden; }
   .prediction-reveal { padding: 0 1.2cqw .8cqw; }
-  .prediction-flow { display: block; width: 100%; max-width: 29cqw; margin-inline: auto; }
+  .prediction-flow { display: block; width: 100%; max-width: 35cqw; margin-inline: auto; }
   .prediction-flow text { font-size: 11px; font-weight: 700; fill: var(--purple); }
   .prediction-ticket { transform: translate(var(--end-x), var(--end-y, 0px)); }
   .prediction-question { margin-top: .45cqw; padding: .65cqw .85cqw; border-inline-start: .35cqw solid var(--purple); background: white; font-size: 1.65cqw; font-weight: 800; line-height: 1.25; }
-  .prediction-takeaway { margin-top: .8cqw; font-size: 1.8cqw; font-weight: 750; }
+  .prediction-takeaway { position: absolute; right: 9.5%; bottom: 13.5%; max-width: 56%; text-align: right; font-size: 1.8cqw; font-weight: 750; }
   .prediction-art { position: absolute; width: 0; height: 0; }
   @media screen and (prefers-reduced-motion: no-preference) {
     .prediction-panel { transition: grid-template-rows 260ms ease-in-out, opacity 200ms ease-in-out; }
@@ -673,8 +673,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             </div></div></div>
           </article>
         </div>
-        <p class="prediction-takeaway">Both can be true. Where would you look first?</p>
       </div>
+      <p class="prediction-takeaway">Both can be true. Where would you look first?</p>
       <span class="logo logo-purple" role="img" aria-label="NatWest Boxed"></span><span class="page">03</span>
     </div>
   </section>
