@@ -85,6 +85,7 @@
   .prediction { background: var(--lavender); border-top: .4cqw solid var(--purple); }
   .prediction:last-child { background: #fff5d3; border-color: var(--amber); }
   .prediction-trigger { display: block; width: 100%; padding: .85cqw 1.2cqw; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .prediction-trigger[aria-disabled='true'] { cursor: default; }
   .prediction-trigger:focus-visible { outline: 2px solid var(--purple); outline-offset: -3px; }
   .prediction-trigger span { display: block; }
   .prediction-title { font-size: 2.45cqw; font-weight: 800; }
@@ -111,7 +112,6 @@
     border-width: 0 .15cqw .15cqw 0;
     transform: translateY(-15%) rotate(45deg);
   }
-  .prediction-trigger[aria-expanded='true'] .prediction-action::after { transform: translateY(15%) rotate(225deg); }
   .prediction-panel { display: grid; grid-template-rows: 0fr; opacity: 0; }
   .prediction-panel.is-open { grid-template-rows: 1fr; opacity: 1; }
   .prediction-panel > div { min-height: 0; overflow: hidden; }
@@ -1072,21 +1072,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     function setOpen(open) {
       trigger.setAttribute('aria-expanded', String(open));
-      action.textContent = open ? 'Hide what I’d measure' : 'Show what I’d measure';
+      trigger.setAttribute('aria-disabled', String(open));
+      action.hidden = open;
       panel.inert = !open;
       panel.classList.toggle('is-open', open);
     }
 
-    function clearPlayback() {
-      playback.forEach(animation => animation.cancel());
-      playback = [];
-    }
-
     trigger.addEventListener('click', () => {
-      const open = trigger.getAttribute('aria-expanded') === 'false';
-      setOpen(open);
-      if (!open) return;
-      clearPlayback();
+      if (trigger.getAttribute('aria-expanded') === 'true') return;
+      setOpen(true);
       if (reducedMotion.matches) return;
 
       playback = tickets.map((ticket, index) => ticket.animate([
@@ -1098,7 +1092,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     return () => {
       setOpen(false);
-      clearPlayback();
+      playback.forEach(animation => animation.cancel());
+      playback = [];
     };
   });
   timeline.addEventListener('input', () => showSlide(timeline.valueAsNumber - 1));
