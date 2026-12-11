@@ -96,10 +96,10 @@
   .prediction-panel.is-open { grid-template-rows: 1fr; opacity: 1; }
   .prediction-panel > div { min-height: 0; overflow: hidden; }
   .prediction-reveal { padding: 0 1.2cqw .8cqw; }
-  .prediction-flow { display: block; width: 100%; max-width: 24cqw; margin-inline: auto; }
+  .prediction-flow { display: block; width: 100%; max-width: 29cqw; margin-inline: auto; }
   .prediction-flow text { font-size: 11px; font-weight: 700; fill: var(--purple); }
   .prediction-ticket { transform: translate(var(--end-x), var(--end-y, 0px)); }
-  .prediction-question { margin-top: .45cqw; padding: .65cqw .85cqw; border-inline-start: .35cqw solid var(--purple); background: white; font-size: 1.85cqw; font-weight: 800; line-height: 1.25; }
+  .prediction-question { margin-top: .45cqw; padding: .65cqw .85cqw; border-inline-start: .35cqw solid var(--purple); background: white; font-size: 1.65cqw; font-weight: 800; line-height: 1.25; }
   .prediction-takeaway { margin-top: .8cqw; font-size: 1.8cqw; font-weight: 750; }
   .prediction-art { position: absolute; width: 0; height: 0; }
   @media screen and (prefers-reduced-motion: no-preference) {
@@ -642,12 +642,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               <span class="prediction-action">What I’d measure</span>
             </button>
             <div class="prediction-panel" id="ship-panel" inert><div><div class="prediction-reveal">
-              <svg class="prediction-flow" viewBox="0 10 300 60" role="img" aria-label="Three changes travel from code through review to production.">
+              <svg class="prediction-flow" viewBox="0 12 300 54" role="img" aria-label="Three changes travel from code through review to production.">
                 <path d="M35 36H270m-7-5 7 5-7 5" fill="none" stroke="#9b7ba4" stroke-width="2"/>
                 <use class="prediction-ticket" href="#work-ticket" x="28" y="27.5" style="--end-x: 224px"/>
                 <use class="prediction-ticket" href="#work-ticket" x="28" y="27.5" style="--end-x: 205px"/>
                 <use class="prediction-ticket" href="#work-ticket" x="28" y="27.5" style="--end-x: 186px"/>
-                <g text-anchor="middle"><text x="35" y="66">Code</text><text x="137" y="66">Review</text><text x="248" y="66">Production</text></g>
+                <g text-anchor="middle"><text x="35" y="63">Code</text><text x="137" y="63">Review</text><text x="248" y="63">Production</text></g>
               </svg>
               <p class="prediction-question">How long does a change take to reach production?</p>
             </div></div></div>
@@ -659,7 +659,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               <span class="prediction-action">What I’d measure</span>
             </button>
             <div class="prediction-panel" id="review-panel" inert><div><div class="prediction-reveal">
-              <svg class="prediction-flow" viewBox="0 10 300 60" role="img" aria-label="Three changes stack up at review, before reaching production.">
+              <svg class="prediction-flow" viewBox="0 12 300 54" role="img" aria-label="Three changes stack up at review, before reaching production.">
                 <path d="M35 36H270m-7-5 7 5-7 5" fill="none" stroke="#9b7ba4" stroke-width="2"/>
                 <path d="M146 15v36" stroke="#440754" stroke-width="2"/>
                 <g style="--ticket-fill: #f9b123">
@@ -667,7 +667,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                   <use class="prediction-ticket" href="#work-ticket" x="28" y="27.5" style="--end-x: 99px; --end-y: -13px"/>
                   <use class="prediction-ticket" href="#work-ticket" x="28" y="27.5" style="--end-x: 80px; --end-y: 7px"/>
                 </g>
-                <g text-anchor="middle"><text x="35" y="66">Code</text><text x="137" y="66">Review</text><text x="248" y="66">Production</text></g>
+                <g text-anchor="middle"><text x="35" y="63">Code</text><text x="137" y="63">Review</text><text x="248" y="63">Production</text></g>
               </svg>
               <p class="prediction-question">How many changes are waiting for review, and for how long?</p>
             </div></div></div>
